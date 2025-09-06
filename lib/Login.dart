@@ -1,0 +1,177 @@
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:newcoreshift/Register.dart';
+//import 'package:flutter/services.dart';
+import 'package:newcoreshift/textfield.dart';
+
+
+void main(){
+  runApp(
+   MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: LoginPage(
+    ),
+   ),
+  );
+}
+
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+            backgroundColor: Colors.white,
+            body: SingleChildScrollView(
+              child: 
+              Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 6.0),
+              child: Center(
+                child:Column(
+                children: [
+                  Text(
+                      "Hey there,",
+                      style: TextStyle(
+                        color: Colors.grey,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
+                      ),
+                    ),
+                    Text(
+                      "Welcome Back",
+                       style: TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 23,
+                       ),
+                    ),
+                    SizedBox(height: 20,),
+                    text_field('Email', Icon(Icons.email_outlined)),
+                  text_field('Password', Icon(Icons.lock_outline)),
+                  MouseRegion(
+                    cursor: SystemMouseCursors.click,
+                    child: Text(
+                      'Forgot Your Password?',
+                      style: TextStyle(
+                        decoration: TextDecoration.underline,
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ),
+
+                   SizedBox(height: 310.0,),
+        
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                    child: ElevatedButton(onPressed: (){}, 
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color.fromARGB(232, 134, 142, 247),
+                        foregroundColor: Colors.white,
+                        minimumSize: Size(420, 50),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                      ),
+                      child: Text("Login",
+                      style: TextStyle(fontSize: 20.0),)
+                      ),
+                  ),
+                  SizedBox(height: 20.0,),
+                  Row(
+                      children: [
+                        Expanded(
+                          child: Divider(
+                            color: const Color.fromARGB(255, 143, 142, 142),
+                            thickness: 1,
+                            indent: 20,
+                            endIndent: 20,
+                          ),
+                        ),
+                        Text('Or',style: TextStyle(color: Colors.black,fontSize: 15.0),),
+                        Expanded(
+                          child: Divider(
+                            color: const Color.fromARGB(255, 143, 142, 142),
+                            thickness: 1,
+                            endIndent: 20,
+                            indent: 20,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 25.0,
+                    ),
+                    Row( 
+                      children: [
+                        SizedBox(width: 150,),
+                        Container(
+                          padding: EdgeInsets.all(8), // optional, for spacing inside the container
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: Colors.grey),
+                          ),
+                          child: Image.asset(
+                            'images/google.png',
+                            height: 30,
+                            width: 30,
+                          ),
+                        ),
+                        SizedBox(width: 30,),
+                        Container(
+                          padding: EdgeInsets.all(8), // optional, for spacing inside the container
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: Colors.grey),
+                          ),
+                          child: Image.asset(
+                            'images/facebook.png',
+                            height: 30,
+                            width: 30,
+                          ),
+                        ),
+                      ],
+                    ), 
+                    SizedBox(height: 20),
+                    MouseRegion(
+                      cursor: SystemMouseCursors.click,
+                      child: RichText(text: 
+                      TextSpan(
+                        text:  'Dont\'t have an account yet? ',
+                        style: TextStyle(color: Colors.black,fontSize: 15.0),
+                        children: [ 
+                          TextSpan(
+                            text: 'Register',
+                            style: TextStyle(color: const Color.fromARGB(255, 127, 99, 253),
+                           fontSize: 17.0,
+                           fontWeight:FontWeight.bold), 
+                           recognizer:  TapGestureRecognizer()
+                           ..onTap = (){
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => Register()),
+                            );
+                           }
+                           ),
+                        ],
+                      )
+                      ),
+                    ),
+                ],
+              ),
+              ),
+            ),
+            
+          ],
+        ),
+            ),
+    );
+  }
+}
